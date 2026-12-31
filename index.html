@@ -227,6 +227,31 @@
         animation: burst var(--d, 2.2s) ease-out infinite;
         animation-delay: var(--delay, 0s);
       }
+
+      .kiss-mark {
+        position: absolute;
+        z-index: 1;
+        left: 8%;
+        top: 22%;
+        font-size: clamp(70px, 12vw, 150px);
+        opacity: 0.18;
+        filter: drop-shadow(0 0 18px rgba(255, 80, 120, 0.45));
+        transform: rotate(-18deg);
+        pointer-events: none;
+        animation: kissFloat 4s ease-in-out infinite;
+      }
+
+      @keyframes kissFloat {
+        50% {
+          transform: rotate(-12deg) translateY(-12px) scale(1.06);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .kiss-mark {
+          animation: none;
+        }
+      }
       @keyframes burst {
         0% {
           opacity: 0;
@@ -307,6 +332,8 @@
         const scene = document.createElement("section");
         scene.id = "newyear";
         scene.innerHTML = `
+    <div class="kiss-mark" aria-hidden="true">💋</div>
+
     <div class="message">
       <div class="sparkles">✦ ✧ ✦</div>
       <h1>Happy New Year!</h1>
@@ -317,7 +344,7 @@
       <p class="wish">May this year bring you peace, happiness, and everything your heart has been wishing for.</p>
       <div class="signoff">
         <div>Saranghae and warm wishes,</div>
-        <div class="signature">Ac</div>
+        <div class="signature">from me</div>
       </div>
       <button class="replay" type="button" id="replayBtn">Celebrate again ↻</button>
     </div>

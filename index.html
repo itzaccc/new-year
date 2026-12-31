@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>hulaan mo ano meron</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background: linear-gradient(135deg, #080d16, #172337);
+        color: #ffffff;
+        font-family: Arial, sans-serif;
+      }
+      main {
+        width: 100%;
+        max-width: 520px;
+        padding: 24px;
+        background: #111827;
+        border: 1px solid #24364c;
+        border-radius: 22px;
+      }
+      header {
+        text-align: center;
+        background: #0b1220;
+        border-radius: 16px;
+        padding: 18px 12px;
+        margin-bottom: 24px;
+      }
+      .logo {
+        width: 150px;
+        height: 150px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 12px #0284c766);
+        animation: float 4s ease-in-out infinite;
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .logo {
+          animation: none;
+        }
+      }
+      .brand {
+        color: #38bdf8;
+        font-size: 26px;
+        font-weight: bold;
+      }
+      h1 {
+        font-size: 25px;
+        margin: 10px 0 6px;
+      }
+      p {
+        line-height: 1.5;
+      }
+      .subtitle {
+        color: #b8c0cd;
+        font-size: 14px;
+      }
+      .occasion {
+        border-bottom: 1px solid #374151;
+        padding-bottom: 14px;
+        margin-bottom: 20px;
+        color: #dbeafe;
+      }
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: #d1d5db;
+      }
+      input,
+      .fixed {
+        width: 100%;
+        padding: 15px;
+        background: #0b1220;
+        border: 1px solid #374151;
+        border-radius: 12px;
+        color: #ffffff;
+        font-size: 16px;
+        margin-bottom: 20px;
+      }
+      input:focus {
+        outline: 2px solid #38bdf8;
+      }
+      .notice {
+        background: #10283f;
+        border: 1px solid #245579;
+        padding: 16px;
+        border-radius: 14px;
+        margin-bottom: 20px;
+      }
+      .notice small {
+        color: #38bdf8;
+        letter-spacing: 2px;
+      }
+      .notice p {
+        margin: 8px 0;
+      }
+      button[type="submit"] {
+        width: 100%;
+        padding: 18px;
+        border: 0;
+        border-radius: 12px;
+        background: linear-gradient(90deg, #0284c7, #2563eb);
+        color: #ffffff;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      body.celebrate {
+        padding: 0;
+        display: block;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 50% 35%, #16294a, #060b16 78%);
+      }
+      #newyear {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        isolation: isolate;
+        background: radial-gradient(ellipse at 50% 35%, #16294a, #060b16 78%);
+      }
+      #newyear .message {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 24px;
+        width: min(92vw, 900px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: clamp(10px, 2vh, 22px);
+        font-family: Georgia, serif;
+        animation: arrive 1.1s ease both;
+      }
+      #newyear .sparkles {
+        color: #f3d27a;
+        font-size: clamp(18px, 2.5vw, 28px);
+        letter-spacing: 0.45em;
+      }
+      #newyear h1 {
+        margin: 0;
+        font-size: clamp(34px, 6.5vw, 76px);
+        line-height: 1.12;
+        color: #f8f5ec;
+        font-weight: 500;
+      }
+      #newyear .year {
+        font-family: Arial, sans-serif;
+        font-weight: 800;
+        font-size: clamp(64px, 14vw, 156px);
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+        background: linear-gradient(
+          180deg,
+          #fff0ba 0%,
+          #e4b856 58%,
+          #b9872b 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 28px rgba(228, 184, 86, 0.28));
+      }
+      #newyear .name-line {
+        margin: 4px 0 0;
+        font-size: clamp(20px, 3vw, 38px);
+        color: #eef2f7;
+      }
+      #newyear .diamond {
+        color: #9aa7bd;
+        font-size: 14px;
+        margin: -4px 0;
+      }
+      #newyear .wish {
+        margin: 0;
+        max-width: 34rem;
+        font-size: clamp(16px, 2vw, 24px);
+        color: #cbd5e1;
+      }
+      #newyear .signoff {
+        margin-top: 6px;
+        font-style: italic;
+        color: #e2e8f0;
+        font-size: clamp(16px, 2vw, 22px);
+      }
+      #newyear .signature {
+        font-style: normal;
+        font-size: clamp(22px, 2.8vw, 32px);
+        color: #f8fafc;
+      }
+      #newyear .replay {
+        margin-top: 8px;
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.04);
+        color: #e2e8f0;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      #newyear .replay:hover {
+        border-color: #f3d27a;
+        color: #fff0ba;
+      }
+      .spark {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+        background: var(--c, #f3d27a);
+        box-shadow: 0 0 8px var(--c, #f3d27a);
+        animation: burst var(--d, 2.2s) ease-out infinite;
+        animation-delay: var(--delay, 0s);
+      }
+      @keyframes burst {
+        0% {
+          opacity: 0;
+          transform: translate(0, 0) scale(0.4);
+        }
+        20% {
+          opacity: 0.95;
+        }
+        100% {
+          opacity: 0;
+          transform: translate(var(--dx, 40px), var(--dy, -60px)) scale(0.1);
+        }
+      }
+      @keyframes arrive {
+        from {
+          opacity: 0;
+          transform: scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .spark,
+        #newyear .message {
+          animation: none;
+        }
+        .spark {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">Deca AI</div>
+        <h1>Holiday para sayo</h1>
+        <p class="subtitle">
+          Heart to heart, Meaningful connections.<br />
+          ikaw na bahala
+        </p>
+      </header>
+
+      <div class="occasion">Occasion: hulaan mo</div>
+
+      <form id="greetingForm">
+        <label for="recipient">name yahself</label>
+        <input
+          id="recipient"
+          type="text"
+          placeholder="Enter your name"
+          maxlength="80"
+          autocomplete="off"
+          required
+        />
+        <label>Who is this for?</label>
+        <div class="fixed">sayo</div>
+        <div class="notice">
+          <small>INCOMING MESSAGE</small>
+          <p><strong>💌 From: my heart to yours</strong></p>
+        </div>
+        <button type="submit">🎁 Open My Surprise</button>
+      </form>
+    </main>
+
+    <script>
+      const form = document.getElementById("greetingForm");
+      const mainEl = document.querySelector("main");
+      const initialMainHTML = mainEl.outerHTML;
+
+      function launchCelebration(name) {
+        document.body.classList.add("celebrate");
+        document.querySelector("main")?.remove();
+        document.getElementById("newyear")?.remove();
+
+        const scene = document.createElement("section");
+        scene.id = "newyear";
+        scene.innerHTML = `
+    <div class="message">
+      <div class="sparkles">✦ ✧ ✦</div>
+      <h1>Happy New Year!</h1>
+      <h2>SAMA MO KO SA BAGONG TAON</h2>
+      <div class="year">2027</div>
+      <p class="name-line"><strong id="targetName"></strong>, here's to a beautiful new beginning.</p>
+      <div class="diamond">◆</div>
+      <p class="wish">May this year bring you peace, happiness, and everything your heart has been wishing for.</p>
+      <div class="signoff">
+        <div>Saranghae and warm wishes,</div>
+        <div class="signature">Ac</div>
+      </div>
+      <button class="replay" type="button" id="replayBtn">Celebrate again ↻</button>
+    </div>
+  `;
+        document.body.appendChild(scene);
+        scene.querySelector("#targetName").textContent = name;
+        document.title = "Happy New Year! 2027";
+
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduced) {
+          const colors = [
+            "#fff0ba",
+            "#e4b856",
+            "#7dd3fc",
+            "#f8fafc",
+            "#fde68a",
+          ];
+          for (let i = 0; i < 42; i++) {
+            const spark = document.createElement("span");
+            spark.className = "spark";
+            const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.3;
+            const dist = 60 + Math.random() * 240;
+            spark.style.left = 12 + Math.random() * 76 + "%";
+            spark.style.top = 18 + Math.random() * 55 + "%";
+            spark.style.width = 2 + Math.random() * 3 + "px";
+            spark.style.height = spark.style.width;
+            spark.style.setProperty("--c", colors[i % colors.length]);
+            spark.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+            spark.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+            spark.style.setProperty(
+              "--d",
+              (1.8 + Math.random() * 1.8).toFixed(2) + "s",
+            );
+            spark.style.setProperty(
+              "--delay",
+              (Math.random() * 1.6).toFixed(2) + "s",
+            );
+            scene.appendChild(spark);
+          }
+        }
+
+        scene.querySelector("#replayBtn").addEventListener("click", () => {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+          scene.remove();
+          document.body.classList.remove("celebrate");
+          document.title = "hulaan mo ano meron";
+          document.body.insertAdjacentHTML("afterbegin", initialMainHTML);
+          bindForm();
+        });
+
+        if (scene.requestFullscreen) {
+          Promise.resolve(scene.requestFullscreen()).catch(() => {});
+        }
+      }
+
+      function bindForm() {
+        const currentForm = document.getElementById("greetingForm");
+        currentForm?.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const input = document.getElementById("recipient");
+          const name = input.value.trim();
+          if (!name) {
+            input.focus();
+            return;
+          }
+          launchCelebration(name);
+        });
+      }
+
+      bindForm();
+    </script>
+  </body>
+</html>
